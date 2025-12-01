@@ -3,19 +3,19 @@
 Input Requirements:
 
 * candidate_locations.csv 
-  * Columns: candidate_id, candidate_lon, candidate_lat
+  * Columns: candidateId, candidateLng, candidateLat
   * Need to create this (can just use a Jupyter notebook prolly)
   * Could just use the zip-codes we have or could use H3 cells to adjust number of candidate regions
 
 * baseline.csv
-  * Columns: zip, demandRegionLat, demandRegionLng, distanceFromNearestCenter, demand_score, nearestCenterCode
+  * Columns: zip, demandRegionLat, demandRegionLng, distanceFromNearestCenter, demandScore, nearestCenterCode
   * This is the output from Phase 1
 
 
 Spark Steps:
 1. Read candidate_center.csv  into candidateLocationsDf. Read baseline.csv into baselineDf
 2. Take Cartesian Product of candidateLocationsDf and baselineDf
-    * Columns: zip, demandRegionLat, demandRegionLng, distanceFromNearestCenter, demand_score, nearestCenterCode, candidateID, candidateLng, candidateLat
+    * Columns: zip, demandRegionLat, demandRegionLng, distanceFromNearestCenter, demandScore, nearestCenterCode, candidateID, candidateLng, candidateLat
     * Number Rows = number of zip codes x number of candidate locations
 3. Calculate distance between demandRegion coordinate and candidateLocation coordinate for each row
     * Add this as a distanceToCandidateColumn

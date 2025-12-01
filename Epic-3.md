@@ -33,5 +33,7 @@ Spark Steps:
     * I think it's probably enough to just write the csv with this row. (candidateID and totalImprovement)
     * We can later use the candidateID to join with the candidateCoordinates to find coordinates of best location
 
+Unrelated to this epic but one thing we could do is pass in data frames (already of a specific schema instead of Row type to the Baseline  and Optimizer class. So it's no longer those classes responsibility to read the df's. Instead we have the controller pass them in. Perhaps another utility class is responsible for  reading  in  the csv's into the appropriate schema.)
+
    
 
